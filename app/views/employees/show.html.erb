@@ -1,0 +1,113 @@
+<% content_for :title, "Employee" %>
+
+<% full_name = @employee.user ? "#{@employee.user.first_name} #{@employee.user.last_name}" : "Employee" %>
+<% initials = @employee.user ? "#{@employee.user.first_name.to_s.first}#{@employee.user.last_name.to_s.first}".upcase : "NA" %>
+<% status_key = @employee.status.to_s.parameterize.presence || "unknown" %>
+
+<div class="page-header mb-4">
+  <div>
+    <div class="breadcrumbs">
+      <div>People</div>
+      <div>/</div>
+      <span>Employee</span>
+    </div>
+    <h1><%= full_name %></h1>
+    <p class="page-subtitle">Employee profile and records overview.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Edit employee", edit_employee_path(@employee), class: "btn btn-outline-primary" %>
+    <%= link_to "Back to employees", employees_path, class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete", @employee, method: :delete, class: "btn btn-outline-danger", form: { class: "m-0" } %>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card employee-profile-card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="avatar-circle avatar-lg"><%= initials %></div>
+          <div>
+            <div class="employee-name"><%= full_name %></div>
+            <div class="text-muted"><%= @employee.designation.presence || "Designation" %></div>
+            <div class="text-muted small"><%= @employee.department&.name || "Department not assigned" %></div>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-label">Status</div>
+            <div class="info-value"><span class="status-chip status-<%= status_key %>"><%= @employee.status.to_s.titleize.presence || "Unknown" %></span></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Employee Code</div>
+            <div class="info-value"><%= @employee.employee_code.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Employment Type</div>
+            <div class="info-value"><%= @employee.employment_type.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Reporting Manager</div>
+            <div class="info-value"><%= @employee.reporting_manager&.label || "-" %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Employment Details</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Department</div>
+            <div class="info-value"><%= @employee.department&.name || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Joining Date</div>
+            <div class="info-value"><%= @employee.joining_date.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Designation</div>
+            <div class="info-value"><%= @employee.designation.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Employment Type</div>
+            <div class="info-value"><%= @employee.employment_type.presence || "-" %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Contact Information</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-value"><%= @employee.user&.email || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-value"><%= @employee.phone.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Emergency Contact</div>
+            <div class="info-value"><%= @employee.emergency_contact_name.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Emergency Phone</div>
+            <div class="info-value"><%= @employee.emergency_contact_phone.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Address</div>
+            <div class="info-value"><%= @employee.address.presence || "-" %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Date of Birth</div>
+            <div class="info-value"><%= @employee.date_of_birth.presence || "-" %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

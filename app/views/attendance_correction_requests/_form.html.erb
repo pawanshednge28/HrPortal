@@ -1,0 +1,59 @@
+<%= form_with(model: attendance_correction_request) do |form| %>
+  <% if attendance_correction_request.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(attendance_correction_request.errors.count, "error") %> prohibited this attendance_correction_request from being saved:</h2>
+
+      <ul>
+        <% attendance_correction_request.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :employee_id, class: "form-label" %>
+      <%= form.collection_select :employee_id,
+                                 Employee.order(:employee_code),
+                                 :id,
+                                 :label,
+                                 { prompt: "Select employee" },
+                                 class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :date, class: "form-label" %>
+    <%= form.date_field :date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :requested_check_in, class: "form-label" %>
+    <%= form.datetime_field :requested_check_in, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :requested_check_out, class: "form-label" %>
+    <%= form.datetime_field :requested_check_out, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :reason, class: "form-label" %>
+    <%= form.textarea :reason, class: "form-control", rows: 3 %>
+  </div>
+
+  <% if current_user.role_admin? || current_user.role_hr? || current_user.role_manager? %>
+    <div class="mb-3">
+      <%= form.label :status, class: "form-label" %>
+      <%= form.select :status,
+                      AttendanceCorrectionRequest.statuses.keys.map { |status| [status.titleize, status] },
+                      {},
+                      class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

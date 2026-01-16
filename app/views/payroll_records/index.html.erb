@@ -1,0 +1,75 @@
+<% content_for :title, "Payroll" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Payroll</div>
+      <div>/</div>
+      <span>Records</span>
+    </div>
+    <h1>Payroll Records</h1>
+    <p class="page-subtitle">Review salary calculations and payroll status.</p>
+  </div>
+  <%= link_to "New Payroll Record", new_payroll_record_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search employee">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <input class="form-control" type="month" aria-label="Pay period">
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Employee</th>
+        <th>Pay Period</th>
+        <th>Net Pay</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @payroll_records.any? %>
+        <% @payroll_records.each do |record| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select record"></td>
+            <td><%= record.employee&.user ? "#{record.employee.user.first_name} #{record.employee.user.last_name}" : "-" %></td>
+            <td><%= record.pay_period %></td>
+            <td><%= record.net_pay || "-" %></td>
+            <td><span class="status-chip status-<%= record.status %>"><%= record.status.to_s.titleize %></span></td>
+            <td class="table-actions">
+              <%= link_to "View", payroll_record_path(record), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_payroll_record_path(record), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6"><div class="empty-state">No payroll records available.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Finalize</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Payroll pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

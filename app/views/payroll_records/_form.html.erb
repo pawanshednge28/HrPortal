@@ -1,0 +1,60 @@
+<%= form_with(model: payroll_record) do |form| %>
+  <% if payroll_record.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(payroll_record.errors.count, "error") %> prohibited this payroll_record from being saved:</h2>
+
+      <ul>
+        <% payroll_record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :employee_id, class: "form-label" %>
+    <%= form.collection_select :employee_id,
+                               Employee.order(:employee_code),
+                               :id,
+                               :label,
+                               { prompt: "Select employee" },
+                               class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :pay_period, class: "form-label" %>
+    <%= form.date_field :pay_period, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :basic, class: "form-label" %>
+    <%= form.number_field :basic, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :allowances, class: "form-label" %>
+    <%= form.number_field :allowances, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :deductions, class: "form-label" %>
+    <%= form.number_field :deductions, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :net_pay, class: "form-label" %>
+    <%= form.number_field :net_pay, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :status, class: "form-label" %>
+    <%= form.select :status,
+                    PayrollRecord.statuses.keys.map { |status| [status.titleize, status] },
+                    {},
+                    class: "form-select" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

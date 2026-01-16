@@ -1,0 +1,52 @@
+<div id="<%= dom_id employee_request %>">
+  <div>
+    <strong>Type:</strong>
+    <%= employee_request.type %>
+  </div>
+
+  <div>
+    <strong>Employee:</strong>
+    <%= employee_request.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= employee_request.status %>
+  </div>
+
+  <div>
+    <strong>From date:</strong>
+    <%= employee_request.from_date %>
+  </div>
+
+  <div>
+    <strong>To date:</strong>
+    <%= employee_request.to_date %>
+  </div>
+
+  <div>
+    <strong>Amount:</strong>
+    <%= employee_request.amount %>
+  </div>
+
+  <div>
+    <strong>Reason:</strong>
+    <%= employee_request.reason %>
+  </div>
+
+  <div>
+    <strong>Details:</strong>
+    <%= employee_request.details %>
+  </div>
+
+  <div>
+    <strong>Applied on:</strong>
+    <%= employee_request.applied_on %>
+  </div>
+
+  <div>
+    <strong>Approved on:</strong>
+    <%= employee_request.approved_on %>
+  </div>
+
+</div>

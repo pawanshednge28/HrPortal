@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  date: 2026-01-10
+  status: MyString
+  check_in: 2026-01-10 20:49:58
+  check_out: 2026-01-10 20:49:58
+  notes: MyText
+  edited_by_id: 1
+
+two:
+  employee: two
+  date: 2026-01-10
+  status: MyString
+  check_in: 2026-01-10 20:49:58
+  check_out: 2026-01-10 20:49:58
+  notes: MyText
+  edited_by_id: 1

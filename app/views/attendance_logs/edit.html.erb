@@ -1,0 +1,20 @@
+<% content_for :title, "Edit Attendance Log" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Attendance</div>
+      <div>/</div>
+      <span>Edit Log</span>
+    </div>
+    <h1>Edit Attendance Log</h1>
+    <p class="page-subtitle">Update attendance record details.</p>
+  </div>
+  <%= link_to "Back", attendance_log_path(@attendance_log), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", attendance_log: @attendance_log %>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<% content_for :title, "Attendance" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Attendance</div>
+      <div>/</div>
+      <span>Logs</span>
+    </div>
+    <h1>Attendance</h1>
+    <p class="page-subtitle">Daily logs, punch history, and attendance overview.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "New Log", new_attendance_log_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">Attendance Calendar</div>
+      <div class="card-body">
+        <div class="chart-placeholder">Calendar view</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header">Punch In/Out</div>
+      <div class="card-body">
+        <div class="chart-placeholder">Punch history timeline</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search employee">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <input class="form-control" type="date" aria-label="Attendance date">
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Employee</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @attendance_logs.any? %>
+        <% @attendance_logs.each do |log| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select log"></td>
+            <td><%= log.employee&.user ? "#{log.employee.user.first_name} #{log.employee.user.last_name}" : "-" %></td>
+            <td><%= log.date %></td>
+            <td><span class="status-chip status-<%= log.status %>"><%= log.status.to_s.titleize %></span></td>
+            <td><%= log.check_in || "-" %></td>
+            <td><%= log.check_out || "-" %></td>
+            <td class="table-actions">
+              <%= link_to "View", attendance_log_path(log), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_attendance_log_path(log), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="7"><div class="empty-state">No attendance logs available.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Export CSV</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Attendance pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

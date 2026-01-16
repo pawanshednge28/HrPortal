@@ -1,0 +1,20 @@
+<% content_for :title, "Apply Leave" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Leaves</div>
+      <div>/</div>
+      <span>Apply Leave</span>
+    </div>
+    <h1>Apply Leave</h1>
+    <p class="page-subtitle">Submit a new leave request.</p>
+  </div>
+  <%= link_to "Back", leave_requests_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", leave_request: @leave_request %>
+  </div>
+</div>

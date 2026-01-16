@@ -1,0 +1,27 @@
+<div id="<%= dom_id announcement %>">
+  <div>
+    <strong>Title:</strong>
+    <%= announcement.title %>
+  </div>
+
+  <div>
+    <strong>Body:</strong>
+    <%= announcement.body %>
+  </div>
+
+  <div>
+    <strong>Pinned:</strong>
+    <%= announcement.pinned %>
+  </div>
+
+  <div>
+    <strong>Expires on:</strong>
+    <%= announcement.expires_on %>
+  </div>
+
+  <div>
+    <strong>Created by:</strong>
+    <%= announcement.created_by ? "#{announcement.created_by.first_name} #{announcement.created_by.last_name} (#{announcement.created_by.email})" : "-" %>
+  </div>
+
+</div>

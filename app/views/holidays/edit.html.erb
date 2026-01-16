@@ -1,0 +1,20 @@
+<% content_for :title, "Edit Holiday" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Calendar</div>
+      <div>/</div>
+      <span>Edit Holiday</span>
+    </div>
+    <h1>Edit Holiday</h1>
+    <p class="page-subtitle">Update holiday details.</p>
+  </div>
+  <%= link_to "Back", holiday_path(@holiday), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", holiday: @holiday %>
+  </div>
+</div>

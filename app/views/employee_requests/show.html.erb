@@ -1,0 +1,26 @@
+<% content_for :title, "Request" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Requests</div>
+      <div>/</div>
+      <span>Request</span>
+    </div>
+    <h1>Request</h1>
+    <p class="page-subtitle">Request details and approval notes.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Edit", edit_employee_request_path(@employee_request), class: "btn btn-outline-primary" %>
+    <%= link_to "Back", employee_requests_path, class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete", @employee_request, method: :delete, class: "btn btn-outline-danger", form: { class: "m-0" } %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-list">
+      <%= render @employee_request %>
+    </div>
+  </div>
+</div>

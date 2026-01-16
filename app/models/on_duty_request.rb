@@ -1,0 +1,2 @@
+class OnDutyRequest < EmployeeRequest
+end

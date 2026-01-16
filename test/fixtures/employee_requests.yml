@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  type: 
+  employee: one
+  status: MyString
+  from_date: 2026-01-10
+  to_date: 2026-01-10
+  amount: 9.99
+  reason: MyText
+  details: MyText
+  applied_on: 2026-01-10
+  approved_on: 2026-01-10 20:50:44
+
+two:
+  type: 
+  employee: two
+  status: MyString
+  from_date: 2026-01-10
+  to_date: 2026-01-10
+  amount: 9.99
+  reason: MyText
+  details: MyText
+  applied_on: 2026-01-10
+  approved_on: 2026-01-10 20:50:44

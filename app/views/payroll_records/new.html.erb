@@ -1,0 +1,20 @@
+<% content_for :title, "New Payroll Record" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Payroll</div>
+      <div>/</div>
+      <span>New Record</span>
+    </div>
+    <h1>New Payroll Record</h1>
+    <p class="page-subtitle">Create a payroll record for an employee.</p>
+  </div>
+  <%= link_to "Back", payroll_records_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", payroll_record: @payroll_record %>
+  </div>
+</div>

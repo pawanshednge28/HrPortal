@@ -1,0 +1,26 @@
+<% content_for :title, "Salary Structure" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Payroll</div>
+      <div>/</div>
+      <span>Salary Structure</span>
+    </div>
+    <h1>Salary Structure</h1>
+    <p class="page-subtitle">Salary components and deductions overview.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Edit", edit_salary_structure_path(@salary_structure), class: "btn btn-outline-primary" %>
+    <%= link_to "Back", salary_structures_path, class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete", @salary_structure, method: :delete, class: "btn btn-outline-danger", form: { class: "m-0" } %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-list">
+      <%= render @salary_structure %>
+    </div>
+  </div>
+</div>

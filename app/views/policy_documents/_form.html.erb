@@ -1,0 +1,55 @@
+<%= form_with(model: policy_document) do |form| %>
+  <% if policy_document.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(policy_document.errors.count, "error") %> prohibited this policy_document from being saved:</h2>
+
+      <ul>
+        <% policy_document.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :category, class: "form-label" %>
+    <%= form.text_field :category, class: "form-control" %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= form.check_box :requires_acknowledgement, class: "form-check-input" %>
+    <%= form.label :requires_acknowledgement, class: "form-check-label" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :audience, class: "form-label" %>
+    <%= form.select :audience,
+                    [["All Employees", "all"], ["Department Only", "department"]],
+                    {},
+                    class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :department_id, class: "form-label" %>
+    <%= form.collection_select :department_id,
+                               Department.order(:name),
+                               :id,
+                               :name,
+                               { prompt: "Select department (optional)" },
+                               class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :file, class: "form-label" %>
+    <%= form.file_field :file, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

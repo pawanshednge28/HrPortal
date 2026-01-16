@@ -1,0 +1,133 @@
+<%= form_with(model: employee) do |form| %>
+  <% if employee.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(employee.errors.count, "error") %> prohibited this employee from being saved:</h2>
+
+      <ul>
+        <% employee.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :user_id, class: "form-label" %>
+      <%= form.collection_select :user_id,
+                                 User.order(:email),
+                                 :id,
+                                 ->(user) { [user.first_name, user.last_name, user.email].reject(&:blank?).join(" ") },
+                                 { prompt: "Select user" },
+                                 class: "form-select" %>
+      <div class="form-text">Select an existing user or create a new one below.</div>
+    </div>
+
+    <div class="card border-0 bg-light mb-3">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Create new user</div>
+        <%= form.fields_for :user do |user_fields| %>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <%= user_fields.label :first_name, class: "form-label" %>
+              <%= user_fields.text_field :first_name, class: "form-control", placeholder: "First name" %>
+            </div>
+            <div class="col-md-6">
+              <%= user_fields.label :last_name, class: "form-label" %>
+              <%= user_fields.text_field :last_name, class: "form-control", placeholder: "Last name" %>
+            </div>
+            <div class="col-md-6">
+              <%= user_fields.label :email, class: "form-label" %>
+              <%= user_fields.email_field :email, class: "form-control", placeholder: "employee@company.com" %>
+            </div>
+            <div class="col-md-6">
+              <%= user_fields.label :role, class: "form-label" %>
+              <%= user_fields.select :role,
+                                     User.roles.keys.map { |role| [role.titleize, role] },
+                                     { include_blank: "Select role" },
+                                     class: "form-select" %>
+            </div>
+          </div>
+          <div class="form-text mt-2">If you fill these fields, a user will be created automatically.</div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :department_id, class: "form-label" %>
+      <%= form.collection_select :department_id, Department.order(:name), :id, :name, { prompt: "Select department" }, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :employee_code, class: "form-label" %>
+      <%= form.text_field :employee_code, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :designation, class: "form-label" %>
+      <%= form.text_field :designation, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :reporting_manager_id, class: "form-label" %>
+      <%= form.collection_select :reporting_manager_id,
+                                 Employee.order(:employee_code),
+                                 :id,
+                                 :label,
+                                 { prompt: "Select reporting manager (optional)" },
+                                 class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :joining_date, class: "form-label" %>
+      <%= form.date_field :joining_date, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :employment_type, class: "form-label" %>
+      <%= form.select :employment_type,
+                      Employee.employment_types.keys.map { |type| [type.titleize, type] },
+                      { prompt: "Select employment type" },
+                      class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :status, class: "form-label" %>
+      <%= form.select :status,
+                      Employee.statuses.keys.map { |status| [status.titleize, status] },
+                      { prompt: "Select status" },
+                      class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :phone, class: "form-label" %>
+    <%= form.text_field :phone, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :address, class: "form-label" %>
+    <%= form.textarea :address, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :emergency_contact_name, class: "form-label" %>
+    <%= form.text_field :emergency_contact_name, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :emergency_contact_phone, class: "form-label" %>
+    <%= form.text_field :emergency_contact_phone, class: "form-control" %>
+  </div>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :date_of_birth, class: "form-label" %>
+      <%= form.date_field :date_of_birth, class: "form-control" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

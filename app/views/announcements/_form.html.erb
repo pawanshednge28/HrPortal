@@ -1,0 +1,55 @@
+<%= form_with(model: announcement) do |form| %>
+  <% if announcement.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(announcement.errors.count, "error") %> prohibited this announcement from being saved:</h2>
+
+      <ul>
+        <% announcement.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :body, class: "form-label" %>
+    <%= form.textarea :body, class: "form-control", rows: 4 %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= form.check_box :pinned, class: "form-check-input" %>
+    <%= form.label :pinned, class: "form-check-label" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :expires_on, class: "form-label" %>
+    <%= form.date_field :expires_on, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :audience, class: "form-label" %>
+    <%= form.select :audience,
+                    [["All Employees", "all"], ["Department Only", "department"]],
+                    {},
+                    class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :department_id, class: "form-label" %>
+    <%= form.collection_select :department_id,
+                               Department.order(:name),
+                               :id,
+                               :name,
+                               { prompt: "Select department (optional)" },
+                               class: "form-select" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

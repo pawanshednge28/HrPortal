@@ -1,0 +1,37 @@
+<div id="<%= dom_id attendance_log %>">
+  <div>
+    <strong>Employee:</strong>
+    <%= attendance_log.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Date:</strong>
+    <%= attendance_log.date %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= attendance_log.status %>
+  </div>
+
+  <div>
+    <strong>Check in:</strong>
+    <%= attendance_log.check_in %>
+  </div>
+
+  <div>
+    <strong>Check out:</strong>
+    <%= attendance_log.check_out %>
+  </div>
+
+  <div>
+    <strong>Notes:</strong>
+    <%= attendance_log.notes %>
+  </div>
+
+  <div>
+    <strong>Edited by:</strong>
+    <%= attendance_log.edited_by ? "#{attendance_log.edited_by.first_name} #{attendance_log.edited_by.last_name} (#{attendance_log.edited_by.email})" : "-" %>
+  </div>
+
+</div>

@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  pay_period: 2026-01-10
+  basic: 9.99
+  allowances: 9.99
+  deductions: 9.99
+  net_pay: 9.99
+  status: MyString
+
+two:
+  employee: two
+  pay_period: 2026-01-10
+  basic: 9.99
+  allowances: 9.99
+  deductions: 9.99
+  net_pay: 9.99
+  status: MyString

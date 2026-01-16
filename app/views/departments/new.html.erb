@@ -1,0 +1,20 @@
+<% content_for :title, "New Department" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Organization</div>
+      <div>/</div>
+      <span>New Department</span>
+    </div>
+    <h1>New Department</h1>
+    <p class="page-subtitle">Create a new department.</p>
+  </div>
+  <%= link_to "Back", departments_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", department: @department %>
+  </div>
+</div>

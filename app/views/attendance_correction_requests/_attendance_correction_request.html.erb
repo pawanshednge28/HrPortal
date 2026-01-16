@@ -1,0 +1,37 @@
+<div id="<%= dom_id attendance_correction_request %>">
+  <div>
+    <strong>Employee:</strong>
+    <%= attendance_correction_request.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Date:</strong>
+    <%= attendance_correction_request.date %>
+  </div>
+
+  <div>
+    <strong>Requested check in:</strong>
+    <%= attendance_correction_request.requested_check_in %>
+  </div>
+
+  <div>
+    <strong>Requested check out:</strong>
+    <%= attendance_correction_request.requested_check_out %>
+  </div>
+
+  <div>
+    <strong>Reason:</strong>
+    <%= attendance_correction_request.reason %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= attendance_correction_request.status %>
+  </div>
+
+  <div>
+    <strong>Reviewed by:</strong>
+    <%= attendance_correction_request.reviewed_by ? "#{attendance_correction_request.reviewed_by.first_name} #{attendance_correction_request.reviewed_by.last_name} (#{attendance_correction_request.reviewed_by.email})" : "-" %>
+  </div>
+
+</div>

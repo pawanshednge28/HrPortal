@@ -1,0 +1,77 @@
+<% content_for :title, "Announcements" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Comms</div>
+      <div>/</div>
+      <span>Announcements</span>
+    </div>
+    <h1>Announcements</h1>
+    <p class="page-subtitle">Create and schedule announcements for teams.</p>
+  </div>
+  <%= link_to "Create Announcement", new_announcement_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search announcement">
+  <select class="form-select">
+    <option>Department</option>
+  </select>
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Title</th>
+        <th>Department</th>
+        <th>Published</th>
+        <th>Expires</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @announcements.any? %>
+        <% @announcements.each do |announcement| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select announcement"></td>
+            <td class="fw-semibold"><%= announcement.title %></td>
+            <td><%= announcement.department&.name || "All" %></td>
+            <td><%= announcement.created_at.to_date %></td>
+            <td><%= announcement.expires_on || "-" %></td>
+            <td class="table-actions">
+              <%= link_to "View", announcement_path(announcement), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_announcement_path(announcement), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6"><div class="empty-state">No announcements published.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Archive</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Announcement pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

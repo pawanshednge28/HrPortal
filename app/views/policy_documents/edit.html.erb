@@ -1,0 +1,20 @@
+<% content_for :title, "Edit Policy" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Policies</div>
+      <div>/</div>
+      <span>Edit Policy</span>
+    </div>
+    <h1>Edit Policy</h1>
+    <p class="page-subtitle">Update policy document details.</p>
+  </div>
+  <%= link_to "Back", policy_document_path(@policy_document), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", policy_document: @policy_document %>
+  </div>
+</div>

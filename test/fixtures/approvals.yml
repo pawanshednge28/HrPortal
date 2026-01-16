@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  approvable: one
+  approvable_type: Approvable
+  approved_by_id: 1
+  status: MyString
+  comment: MyText
+  approved_at: 2026-01-10 20:50:15
+
+two:
+  approvable: two
+  approvable_type: Approvable
+  approved_by_id: 1
+  status: MyString
+  comment: MyText
+  approved_at: 2026-01-10 20:50:15

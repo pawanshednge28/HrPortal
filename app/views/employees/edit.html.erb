@@ -1,0 +1,20 @@
+<% content_for :title, "Edit Employee" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>People</div>
+      <div>/</div>
+      <span>Edit Employee</span>
+    </div>
+    <h1>Edit Employee</h1>
+    <p class="page-subtitle">Update employee details and status.</p>
+  </div>
+  <%= link_to "Back", employee_path(@employee), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", employee: @employee %>
+  </div>
+</div>

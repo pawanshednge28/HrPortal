@@ -1,0 +1,26 @@
+<% content_for :title, "Attendance Request" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Attendance</div>
+      <div>/</div>
+      <span>Request</span>
+    </div>
+    <h1>Attendance Request</h1>
+    <p class="page-subtitle">Review attendance correction details.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Edit", edit_attendance_correction_request_path(@attendance_correction_request), class: "btn btn-outline-primary" %>
+    <%= link_to "Back", attendance_correction_requests_path, class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete", @attendance_correction_request, method: :delete, class: "btn btn-outline-danger", form: { class: "m-0" } %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-list">
+      <%= render @attendance_correction_request %>
+    </div>
+  </div>
+</div>

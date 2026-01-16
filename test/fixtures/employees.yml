@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  department: one
+  employee_code: MyString
+  designation: MyString
+  reporting_manager_id: 1
+  joining_date: 2026-01-10
+  employment_type: MyString
+  status: MyString
+  phone: MyString
+  address: MyText
+  emergency_contact_name: MyString
+  emergency_contact_phone: MyString
+  date_of_birth: 2026-01-10
+
+two:
+  user: two
+  department: two
+  employee_code: MyString
+  designation: MyString
+  reporting_manager_id: 1
+  joining_date: 2026-01-10
+  employment_type: MyString
+  status: MyString
+  phone: MyString
+  address: MyText
+  emergency_contact_name: MyString
+  emergency_contact_phone: MyString
+  date_of_birth: 2026-01-10

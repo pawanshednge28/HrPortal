@@ -1,0 +1,96 @@
+<%= form_with(model: leave_request) do |form| %>
+  <% if leave_request.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(leave_request.errors.count, "error") %> prohibited this leave_request from being saved:</h2>
+
+      <ul>
+        <% leave_request.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :employee_id, class: "form-label" %>
+      <%= form.collection_select :employee_id,
+                                 Employee.order(:employee_code),
+                                 :id,
+                                 :label,
+                                 { prompt: "Select employee" },
+                                 class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :leave_type_id, class: "form-label" %>
+    <%= form.collection_select :leave_type_id,
+                               LeaveType.order(:name),
+                               :id,
+                               :name,
+                               { prompt: "Select leave type" },
+                               class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :start_date, class: "form-label" %>
+    <%= form.date_field :start_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :end_date, class: "form-label" %>
+    <%= form.date_field :end_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :reason, class: "form-label" %>
+    <%= form.textarea :reason, class: "form-control", rows: 3 %>
+  </div>
+
+  <% if current_user.role_admin? || current_user.role_hr? || current_user.role_manager? %>
+    <div class="mb-3">
+      <%= form.label :status, class: "form-label" %>
+      <%= form.select :status,
+                      LeaveRequest.statuses.keys.map { |status| [status.titleize, status] },
+                      {},
+                      class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :applied_on, class: "form-label" %>
+    <%= form.date_field :applied_on, class: "form-control" %>
+  </div>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :manager_id, class: "form-label" %>
+      <%= form.collection_select :manager_id,
+                                 User.role_manager.order(:email),
+                                 :id,
+                                 :email,
+                                 { prompt: "Select manager (optional)" },
+                                 class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :hr_id, class: "form-label" %>
+      <%= form.collection_select :hr_id,
+                                 User.role_hr.order(:email),
+                                 :id,
+                                 :email,
+                                 { prompt: "Select HR (optional)" },
+                                 class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :attachment, class: "form-label" %>
+    <%= form.file_field :attachment, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

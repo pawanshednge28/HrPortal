@@ -1,0 +1,17 @@
+<div id="<%= dom_id employee_document %>">
+  <div>
+    <strong>Employee:</strong>
+    <%= employee_document.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Document type:</strong>
+    <%= employee_document.document_type %>
+  </div>
+
+  <div>
+    <strong>Description:</strong>
+    <%= employee_document.description %>
+  </div>
+
+</div>

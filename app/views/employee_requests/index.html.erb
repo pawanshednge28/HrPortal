@@ -1,0 +1,78 @@
+<% content_for :title, "Requests" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Requests</div>
+      <div>/</div>
+      <span>Employee Requests</span>
+    </div>
+    <h1>Requests</h1>
+    <p class="page-subtitle">Manage employee requests and approvals.</p>
+  </div>
+  <%= link_to "New Request", new_employee_request_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search request">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <select class="form-select">
+    <option>Request Type</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Employee</th>
+        <th>Type</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @employee_requests.any? %>
+        <% @employee_requests.each do |request| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select request"></td>
+            <td><%= request.employee&.user ? "#{request.employee.user.first_name} #{request.employee.user.last_name}" : "-" %></td>
+            <td><span class="status-chip"><%= request.type.to_s.titleize %></span></td>
+            <td><%= request.reason.truncate(40) %></td>
+            <td><span class="status-chip status-<%= request.status %>"><%= request.status.to_s.titleize %></span></td>
+            <td class="table-actions">
+              <%= link_to "View", employee_request_path(request), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_employee_request_path(request), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6"><div class="empty-state">No requests submitted.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Approve</option>
+        <option>Reject</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Request pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

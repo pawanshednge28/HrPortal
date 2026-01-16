@@ -1,0 +1,27 @@
+<div id="<%= dom_id salary_structure %>">
+  <div>
+    <strong>Employee:</strong>
+    <%= salary_structure.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Basic:</strong>
+    <%= salary_structure.basic %>
+  </div>
+
+  <div>
+    <strong>Allowances:</strong>
+    <%= salary_structure.allowances %>
+  </div>
+
+  <div>
+    <strong>Deductions:</strong>
+    <%= salary_structure.deductions %>
+  </div>
+
+  <div>
+    <strong>Effective from:</strong>
+    <%= salary_structure.effective_from %>
+  </div>
+
+</div>

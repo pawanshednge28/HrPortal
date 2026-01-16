@@ -1,0 +1,20 @@
+<% content_for :title, "Edit Salary Structure" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Payroll</div>
+      <div>/</div>
+      <span>Edit Structure</span>
+    </div>
+    <h1>Edit Salary Structure</h1>
+    <p class="page-subtitle">Update salary structure details.</p>
+  </div>
+  <%= link_to "Back", salary_structure_path(@salary_structure), class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", salary_structure: @salary_structure %>
+  </div>
+</div>

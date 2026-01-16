@@ -1,0 +1,2 @@
+class WorkFromHomeRequest < EmployeeRequest
+end

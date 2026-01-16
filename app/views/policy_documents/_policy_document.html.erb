@@ -1,0 +1,22 @@
+<div id="<%= dom_id policy_document %>">
+  <div>
+    <strong>Title:</strong>
+    <%= policy_document.title %>
+  </div>
+
+  <div>
+    <strong>Category:</strong>
+    <%= policy_document.category %>
+  </div>
+
+  <div>
+    <strong>Requires acknowledgement:</strong>
+    <%= policy_document.requires_acknowledgement %>
+  </div>
+
+  <div>
+    <strong>Created by:</strong>
+    <%= policy_document.created_by ? "#{policy_document.created_by.first_name} #{policy_document.created_by.last_name} (#{policy_document.created_by.email})" : "-" %>
+  </div>
+
+</div>

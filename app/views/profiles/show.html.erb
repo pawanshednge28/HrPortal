@@ -1,0 +1,74 @@
+<% content_for :title, "Profile" %>
+
+<div class="page-header mb-4">
+  <div>
+    <div class="breadcrumbs">
+      <div>Account</div>
+      <div>/</div>
+      <span>Profile</span>
+    </div>
+    <h1>My Profile</h1>
+    <p class="page-subtitle">Personal details and employment information.</p>
+  </div>
+  <%= link_to "Edit Profile", edit_profile_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <% if @user.avatar.attached? %>
+            <%= image_tag @user.avatar.variant(resize_to_limit: [80, 80]), class: "rounded-circle" %>
+          <% else %>
+            <div class="avatar-circle avatar-lg"><%= @user.first_name&.first&.upcase || "U" %></div>
+          <% end %>
+          <div>
+            <div class="employee-name"><%= [@user.first_name, @user.last_name].join(" ") %></div>
+            <div class="text-muted"><%= @user.email %></div>
+            <div class="text-muted">Role: <%= @user.role %></div>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-label">User ID</div>
+            <div class="info-value"><%= @user.id %></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Account Created</div>
+            <div class="info-value"><%= @user.created_at.to_date %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Employment Details</h2>
+        <% if @employee %>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Department</div>
+              <div class="info-value"><%= @employee.department&.name || "-" %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Designation</div>
+              <div class="info-value"><%= @employee.designation.presence || "-" %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Phone</div>
+              <div class="info-value"><%= @employee.phone.presence || "-" %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Emergency Contact</div>
+              <div class="info-value"><%= @employee.emergency_contact_name.presence || "-" %></div>
+            </div>
+          </div>
+        <% else %>
+          <p class="text-muted mb-0">No employee record connected to your account.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

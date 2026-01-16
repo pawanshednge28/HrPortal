@@ -1,0 +1,72 @@
+<% content_for :title, "Leave Types" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Leaves</div>
+      <div>/</div>
+      <span>Leave Types</span>
+    </div>
+    <h1>Leave Types</h1>
+    <p class="page-subtitle">Manage leave categories, rules, and yearly limits.</p>
+  </div>
+  <%= link_to "Create Leave Type", new_leave_type_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search leave type">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Yearly Limit</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @leave_types.any? %>
+        <% @leave_types.each do |type| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select leave type"></td>
+            <td class="fw-semibold"><%= type.name %></td>
+            <td><%= type.code %></td>
+            <td><%= type.yearly_limit || "-" %></td>
+            <td class="table-actions">
+              <%= link_to "View", leave_type_path(type), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_leave_type_path(type), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="5"><div class="empty-state">No leave types configured yet.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Archive</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Leave type pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

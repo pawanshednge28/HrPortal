@@ -1,0 +1,107 @@
+<% content_for :title, "Holidays" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Calendar</div>
+      <div>/</div>
+      <span>Holidays</span>
+    </div>
+    <h1>Holidays</h1>
+    <p class="page-subtitle">Manage holiday calendars and regional observances.</p>
+  </div>
+  <%= link_to "Add Holiday", new_holiday_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Holiday Calendar</div>
+      <div class="card-body">
+        <div class="chart-placeholder">Calendar view</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Upcoming Holidays</div>
+      <div class="card-body">
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-dot"></span>
+            <div>
+              <div class="fw-semibold">Independence Day</div>
+              <div class="text-muted small">15 Aug · National holiday</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-dot"></span>
+            <div>
+              <div class="fw-semibold">Diwali</div>
+              <div class="text-muted small">12 Nov · Festival</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search holiday">
+  <select class="form-select">
+    <option>Type</option>
+  </select>
+  <input class="form-control" type="date" aria-label="Holiday date">
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Holiday</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @holidays.any? %>
+        <% @holidays.each do |holiday| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select holiday"></td>
+            <td class="fw-semibold"><%= holiday.name %></td>
+            <td><%= holiday.date %></td>
+            <td><span class="status-chip"><%= holiday.holiday_type.to_s.titleize %></span></td>
+            <td class="table-actions">
+              <%= link_to "View", holiday_path(holiday), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_holiday_path(holiday), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="5"><div class="empty-state">No holidays configured.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Archive</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Holiday pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

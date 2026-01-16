@@ -1,0 +1,37 @@
+<div id="<%= dom_id payroll_record %>">
+  <div>
+    <strong>Employee:</strong>
+    <%= payroll_record.employee&.label || "-" %>
+  </div>
+
+  <div>
+    <strong>Pay period:</strong>
+    <%= payroll_record.pay_period %>
+  </div>
+
+  <div>
+    <strong>Basic:</strong>
+    <%= payroll_record.basic %>
+  </div>
+
+  <div>
+    <strong>Allowances:</strong>
+    <%= payroll_record.allowances %>
+  </div>
+
+  <div>
+    <strong>Deductions:</strong>
+    <%= payroll_record.deductions %>
+  </div>
+
+  <div>
+    <strong>Net pay:</strong>
+    <%= payroll_record.net_pay %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= payroll_record.status %>
+  </div>
+
+</div>

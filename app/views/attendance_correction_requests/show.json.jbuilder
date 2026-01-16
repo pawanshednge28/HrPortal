@@ -1,0 +1,1 @@
+json.partial! "attendance_correction_requests/attendance_correction_request", attendance_correction_request: @attendance_correction_request

@@ -1,0 +1,46 @@
+<% full_name = employee.user ? "#{employee.user.first_name} #{employee.user.last_name}" : "Unassigned" %>
+<% initials = employee.user ? "#{employee.user.first_name.to_s.first}#{employee.user.last_name.to_s.first}".upcase : "NA" %>
+<% status_key = employee.status.to_s.parameterize.presence || "unknown" %>
+
+<div id="<%= dom_id employee %>" class="card employee-card h-100">
+  <div class="card-body">
+    <div class="d-flex align-items-start justify-content-between">
+      <div class="d-flex gap-3">
+        <div class="avatar-circle"><%= initials %></div>
+        <div>
+          <div class="employee-name"><%= full_name %></div>
+          <div class="text-muted small">
+            <%= employee.designation.presence || "Designation" %>
+            <% if employee.department.present? %>
+              • <%= employee.department.name %>
+            <% end %>
+          </div>
+          <div class="text-muted small"><%= employee.user&.email || "No user linked" %></div>
+        </div>
+      </div>
+      <span class="status-chip status-<%= status_key %>"><%= employee.status.to_s.titleize.presence || "Unknown" %></span>
+    </div>
+
+    <div class="employee-meta mt-3">
+      <div>
+        <div class="meta-label">Employee Code</div>
+        <div class="meta-value"><%= employee.employee_code.presence || "-" %></div>
+      </div>
+      <div>
+        <div class="meta-label">Employment Type</div>
+        <div class="meta-value"><%= employee.employment_type.presence || "-" %></div>
+      </div>
+      <div>
+        <div class="meta-label">Reporting Manager</div>
+        <div class="meta-value"><%= employee.reporting_manager&.label || "-" %></div>
+      </div>
+      <div>
+        <div class="meta-label">Joining Date</div>
+        <div class="meta-value"><%= employee.joining_date.presence || "-" %></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer bg-transparent border-0 pt-0">
+    <%= link_to "View profile", employee_path(employee), class: "btn btn-sm btn-outline-primary" %>
+  </div>
+</div>

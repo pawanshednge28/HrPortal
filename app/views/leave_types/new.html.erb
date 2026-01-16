@@ -1,0 +1,20 @@
+<% content_for :title, "New Leave Type" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Leaves</div>
+      <div>/</div>
+      <span>New Leave Type</span>
+    </div>
+    <h1>New Leave Type</h1>
+    <p class="page-subtitle">Create a leave category and rules.</p>
+  </div>
+  <%= link_to "Back", leave_types_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", leave_type: @leave_type %>
+  </div>
+</div>

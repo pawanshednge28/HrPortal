@@ -1,0 +1,42 @@
+<%= form_with(model: employee_document) do |form| %>
+  <% if employee_document.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(employee_document.errors.count, "error") %> prohibited this employee_document from being saved:</h2>
+
+      <ul>
+        <% employee_document.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :employee_id, class: "form-label" %>
+    <%= form.collection_select :employee_id,
+                               Employee.order(:employee_code),
+                               :id,
+                               :label,
+                               { prompt: "Select employee" },
+                               class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :document_type, class: "form-label" %>
+    <%= form.text_field :document_type, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.textarea :description, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :file, class: "form-label" %>
+    <%= form.file_field :file, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

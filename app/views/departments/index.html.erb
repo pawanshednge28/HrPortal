@@ -1,0 +1,70 @@
+<% content_for :title, "Departments" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Organization</div>
+      <div>/</div>
+      <span>Departments</span>
+    </div>
+    <h1>Departments</h1>
+    <p class="page-subtitle">Manage departments and team structures.</p>
+  </div>
+  <%= link_to "Add Department", new_department_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search department">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Department</th>
+        <th>Headcount</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @departments.any? %>
+        <% @departments.each do |department| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select department"></td>
+            <td class="fw-semibold"><%= department.name %></td>
+            <td><%= department.employees.count %></td>
+            <td class="table-actions">
+              <%= link_to "View", department_path(department), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_department_path(department), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4"><div class="empty-state">No departments created yet.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Archive</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Department pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

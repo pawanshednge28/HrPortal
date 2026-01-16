@@ -1,0 +1,7 @@
+Hi <%= @user.first_name %>,
+
+Your leave request for <%= @leave_request.leave_type.name %>
+(<%= @leave_request.start_date %> to <%= @leave_request.end_date %>)
+is now <%= @leave_request.status.titleize %>.
+
+Reason: <%= @leave_request.reason %>

@@ -1,0 +1,11 @@
+<h1>Leave Request Update</h1>
+
+<p>Hi <%= @user.first_name %>,</p>
+
+<p>
+  Your leave request for <strong><%= @leave_request.leave_type.name %></strong>
+  (<%= @leave_request.start_date %> to <%= @leave_request.end_date %>)
+  is now <strong><%= @leave_request.status.titleize %></strong>.
+</p>
+
+<p>Reason: <%= @leave_request.reason %></p>

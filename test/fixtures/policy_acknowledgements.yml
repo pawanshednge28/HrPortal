@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  policy_document: one
+  employee: one
+  acknowledged_at: 2026-01-10 20:50:38
+
+two:
+  policy_document: two
+  employee: two
+  acknowledged_at: 2026-01-10 20:50:38

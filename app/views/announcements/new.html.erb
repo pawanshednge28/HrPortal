@@ -1,0 +1,20 @@
+<% content_for :title, "Create Announcement" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Comms</div>
+      <div>/</div>
+      <span>Create Announcement</span>
+    </div>
+    <h1>Create Announcement</h1>
+    <p class="page-subtitle">Draft and schedule announcements.</p>
+  </div>
+  <%= link_to "Back", announcements_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", announcement: @announcement %>
+  </div>
+</div>

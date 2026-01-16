@@ -1,0 +1,79 @@
+<%= form_with(model: employee_request) do |form| %>
+  <% if employee_request.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(employee_request.errors.count, "error") %> prohibited this employee_request from being saved:</h2>
+
+      <ul>
+        <% employee_request.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :type, class: "form-label" %>
+    <%= form.select :type,
+                    [["Reimbursement", "ReimbursementRequest"],
+                     ["Work From Home", "WorkFromHomeRequest"],
+                     ["On Duty", "OnDutyRequest"]],
+                    {},
+                    class: "form-select" %>
+  </div>
+
+  <% if current_user.role_admin? || current_user.role_hr? %>
+    <div class="mb-3">
+      <%= form.label :employee_id, class: "form-label" %>
+      <%= form.collection_select :employee_id,
+                                 Employee.order(:employee_code),
+                                 :id,
+                                 :label,
+                                 { prompt: "Select employee" },
+                                 class: "form-select" %>
+    </div>
+  <% end %>
+
+  <% if current_user.role_admin? || current_user.role_hr? || current_user.role_manager? %>
+    <div class="mb-3">
+      <%= form.label :status, class: "form-label" %>
+      <%= form.select :status,
+                      EmployeeRequest.statuses.keys.map { |status| [status.titleize, status] },
+                      {},
+                      class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :from_date, class: "form-label" %>
+    <%= form.date_field :from_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :to_date, class: "form-label" %>
+    <%= form.date_field :to_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :amount, class: "form-label" %>
+    <%= form.number_field :amount, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :reason, class: "form-label" %>
+    <%= form.textarea :reason, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :details, class: "form-label" %>
+    <%= form.textarea :details, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :attachment, class: "form-label" %>
+    <%= form.file_field :attachment, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

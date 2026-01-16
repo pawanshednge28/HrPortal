@@ -1,0 +1,77 @@
+<% content_for :title, "Policies" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Policies</div>
+      <div>/</div>
+      <span>Documents</span>
+    </div>
+    <h1>Policies</h1>
+    <p class="page-subtitle">Browse policy documents and acknowledgements.</p>
+  </div>
+  <%= link_to "Add Policy", new_policy_document_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search policy">
+  <select class="form-select">
+    <option>Category</option>
+  </select>
+  <select class="form-select">
+    <option>Department</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Policy</th>
+        <th>Department</th>
+        <th>Uploaded</th>
+        <th>Visibility</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @policy_documents.any? %>
+        <% @policy_documents.each do |policy| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select policy"></td>
+            <td class="fw-semibold"><%= policy.title %></td>
+            <td><%= policy.department&.name || "All" %></td>
+            <td><%= policy.created_at.to_date %></td>
+            <td><span class="status-chip">Employee Visible</span></td>
+            <td class="table-actions">
+              <%= link_to "View", policy_document_path(policy), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_policy_document_path(policy), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6"><div class="empty-state">No policy documents uploaded.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Download</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Policy pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

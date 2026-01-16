@@ -1,0 +1,20 @@
+<% content_for :title, "Edit User" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Admin</div>
+      <div>/</div>
+      <span>Edit User</span>
+    </div>
+    <h1>Edit User</h1>
+    <p class="page-subtitle">Update user role and access.</p>
+  </div>
+  <%= link_to "Back", users_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= render "form", user: @user %>
+  </div>
+</div>

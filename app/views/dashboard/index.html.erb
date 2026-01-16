@@ -1,0 +1,157 @@
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Home</div>
+      <div>/</div>
+      <span>Dashboard</span>
+    </div>
+    <h1>Dashboard</h1>
+    <p class="page-subtitle">Overview of people, leaves, and attendance.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Add Employee", new_employee_path, class: "btn btn-primary" %>
+    <%= link_to "Create Announcement", new_announcement_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>
+
+<% if @announcements.any? %>
+  <div class="announcement-hero mb-4">
+    <div id="announcementCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
+    <div class="carousel-inner">
+      <% @announcements.each_with_index do |announcement, index| %>
+        <div class="carousel-item <%= "active" if index.zero? %>">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h2 class="h5 mb-0"><%= announcement.title %></h2>
+                <div class="d-flex gap-2">
+                  <% if announcement.created_at >= 7.days.ago %>
+                    <span class="badge bg-success">New</span>
+                  <% end %>
+                  <% if announcement.pinned? %>
+                    <span class="badge bg-warning text-dark">Pinned</span>
+                  <% end %>
+                </div>
+              </div>
+              <p class="mb-0 text-muted"><%= announcement.body %></p>
+              <div class="mt-2 text-muted small">
+                Posted by <%= announcement.created_by ? "#{announcement.created_by.first_name} #{announcement.created_by.last_name}" : "HR" %>
+                <% if announcement.expires_on.present? %>
+                  • Expires <%= announcement.expires_on %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#announcementCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#announcementCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+  </div>
+<% end %>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Total Employees</div>
+        <div class="kpi-value"><%= @total_employees %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Present Today</div>
+        <div class="kpi-value"><%= @present_today %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Pending Leave Requests</div>
+        <div class="kpi-value"><%= @pending_leaves %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Upcoming Holidays</div>
+        <div class="kpi-value"><%= @upcoming_holidays %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header">Attendance Trend</div>
+      <div class="card-body">
+        <div class="chart-placeholder">Attendance trend chart</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header">Department Headcount</div>
+      <div class="card-body">
+        <div class="chart-placeholder">Department chart</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">Quick Actions</div>
+      <div class="card-body">
+        <div class="quick-actions">
+          <%= link_to "Add Employee", new_employee_path, class: "btn btn-outline-primary" %>
+          <%= link_to "Apply Leave", new_leave_request_path, class: "btn btn-outline-secondary" %>
+          <%= link_to "Create Announcement", new_announcement_path, class: "btn btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header">Recent Activity</div>
+      <div class="card-body">
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-dot"></span>
+            <div>
+              <div class="fw-semibold">New employee onboarded</div>
+              <div class="text-muted small">Ayesha Khan joined Engineering · 2h ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-dot"></span>
+            <div>
+              <div class="fw-semibold">Leave approved</div>
+              <div class="text-muted small">Rahul Sharma · 1 day ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-dot"></span>
+            <div>
+              <div class="fw-semibold">Policy updated</div>
+              <div class="text-muted small">Remote work policy published · 2 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

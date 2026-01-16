@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  leave_type: one
+  balance: 1
+
+two:
+  employee: two
+  leave_type: two
+  balance: 1

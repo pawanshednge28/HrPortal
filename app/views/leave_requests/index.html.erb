@@ -1,0 +1,108 @@
+<% content_for :title, "Leaves" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Leaves</div>
+      <div>/</div>
+      <span>Requests</span>
+    </div>
+    <h1>Leave Requests</h1>
+    <p class="page-subtitle">Track leave balances, requests, and approvals.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Apply Leave", new_leave_request_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Annual Balance</div>
+        <div class="kpi-value">14 days</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Sick Balance</div>
+        <div class="kpi-value">6 days</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card kpi-card">
+      <div class="card-body">
+        <div class="kpi-label">Pending Requests</div>
+        <div class="kpi-value"><%= @leave_requests.select { |req| req.status == "pending" }.count %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search employee">
+  <select class="form-select">
+    <option>Status</option>
+  </select>
+  <select class="form-select">
+    <option>Leave Type</option>
+  </select>
+  <input class="form-control" type="date" aria-label="From date">
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Dates</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @leave_requests.any? %>
+        <% @leave_requests.each do |request| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select request"></td>
+            <td><%= request.employee&.user ? "#{request.employee.user.first_name} #{request.employee.user.last_name}" : "-" %></td>
+            <td><%= request.leave_type&.name || "-" %></td>
+            <td><%= request.start_date %> - <%= request.end_date %></td>
+            <td><span class="status-chip status-<%= request.status %>"><%= request.status.to_s.titleize %></span></td>
+            <td class="table-actions">
+              <%= link_to "View", leave_request_path(request), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_leave_request_path(request), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6"><div class="empty-state">No leave requests found.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Approve</option>
+        <option>Reject</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Leave pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

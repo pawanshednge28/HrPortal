@@ -1,0 +1,76 @@
+<% content_for :title, "Salary Structures" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Payroll</div>
+      <div>/</div>
+      <span>Salary Structures</span>
+    </div>
+    <h1>Salary Structures</h1>
+    <p class="page-subtitle">Manage salary components and allowances.</p>
+  </div>
+  <%= link_to "New Structure", new_salary_structure_path, class: "btn btn-primary" %>
+</div>
+
+<div class="filters-bar">
+  <input class="form-control" type="search" placeholder="Search employee">
+  <select class="form-select">
+    <option>Department</option>
+  </select>
+  <button class="btn btn-outline-primary">Filter</button>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all"></th>
+        <th>Employee</th>
+        <th>Basic</th>
+        <th>Allowances</th>
+        <th>Deductions</th>
+        <th>Net Pay</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @salary_structures.any? %>
+        <% @salary_structures.each do |structure| %>
+          <tr>
+            <td><input type="checkbox" aria-label="Select structure"></td>
+            <td><%= structure.employee&.user ? "#{structure.employee.user.first_name} #{structure.employee.user.last_name}" : "-" %></td>
+            <td><%= structure.basic %></td>
+            <td><%= structure.allowances || 0 %></td>
+            <td><%= structure.deductions || 0 %></td>
+            <td><%= structure.net_pay %></td>
+            <td class="table-actions">
+              <%= link_to "View", salary_structure_path(structure), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Edit", edit_salary_structure_path(structure), class: "btn btn-sm btn-outline-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="7"><div class="empty-state">No salary structures created yet.</div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="pagination-bar">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select form-select-sm" style="width: 120px;">
+        <option>Bulk actions</option>
+        <option>Export</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Apply</button>
+    </div>
+    <nav aria-label="Salary structure pagination">
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+        <li class="page-item active"><span class="page-link">1</span></li>
+        <li class="page-item"><span class="page-link">Next</span></li>
+      </ul>
+    </nav>
+  </div>
+</div>

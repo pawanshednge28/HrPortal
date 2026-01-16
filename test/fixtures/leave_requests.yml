@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  leave_type: one
+  start_date: 2026-01-10
+  end_date: 2026-01-10
+  reason: MyText
+  status: MyString
+  applied_on: 2026-01-10
+  manager_id: 1
+  hr_id: 1
+
+two:
+  employee: two
+  leave_type: two
+  start_date: 2026-01-10
+  end_date: 2026-01-10
+  reason: MyText
+  status: MyString
+  applied_on: 2026-01-10
+  manager_id: 1
+  hr_id: 1

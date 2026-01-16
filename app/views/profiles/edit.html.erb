@@ -1,0 +1,94 @@
+<% content_for :title, "Edit Profile" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Account</div>
+      <div>/</div>
+      <span>Edit Profile</span>
+    </div>
+    <h1>Edit Profile</h1>
+    <p class="page-subtitle">Update your personal information and preferences.</p>
+  </div>
+  <%= link_to "Back", profile_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <%= form_with(model: @user, url: profile_path, method: :patch) do |form| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger">
+          <h2 class="h6 mb-2"><%= pluralize(@user.errors.count, "error") %> prohibited this profile from being saved:</h2>
+          <ul class="mb-0">
+            <% @user.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <%= form.label :first_name, class: "form-label" %>
+          <%= form.text_field :first_name, class: "form-control" %>
+        </div>
+        <div class="col-md-6">
+          <%= form.label :last_name, class: "form-label" %>
+          <%= form.text_field :last_name, class: "form-control" %>
+        </div>
+        <div class="col-md-6">
+          <%= form.label :avatar, class: "form-label" %>
+          <%= form.file_field :avatar, class: "form-control" %>
+        </div>
+      </div>
+
+      <% if @employee %>
+        <hr class="my-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <%= label_tag "employee_phone", "Phone", class: "form-label" %>
+            <%= text_field_tag "employee[phone]", @employee.phone, class: "form-control" %>
+          </div>
+          <div class="col-md-6">
+            <%= label_tag "employee_emergency_contact_name", "Emergency Contact Name", class: "form-label" %>
+            <%= text_field_tag "employee[emergency_contact_name]", @employee.emergency_contact_name, class: "form-control" %>
+          </div>
+          <div class="col-md-6">
+            <%= label_tag "employee_emergency_contact_phone", "Emergency Contact Phone", class: "form-label" %>
+            <%= text_field_tag "employee[emergency_contact_phone]", @employee.emergency_contact_phone, class: "form-control" %>
+          </div>
+          <div class="col-12">
+            <%= label_tag "employee_address", "Address", class: "form-label" %>
+            <%= text_area_tag "employee[address]", @employee.address, class: "form-control", rows: 3 %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="mt-4">
+        <%= form.submit "Save Changes", class: "btn btn-primary" %>
+        <%= link_to "Cancel", profile_path, class: "btn btn-outline-secondary ms-2" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Change Password</h2>
+    <form>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Current Password</label>
+          <input type="password" class="form-control" placeholder="********">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">New Password</label>
+          <input type="password" class="form-control" placeholder="********">
+        </div>
+      </div>
+      <div class="mt-3">
+        <button type="button" class="btn btn-outline-primary">Update Password</button>
+      </div>
+    </form>
+  </div>
+</div>

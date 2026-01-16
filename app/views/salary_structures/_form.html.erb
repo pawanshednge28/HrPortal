@@ -1,0 +1,47 @@
+<%= form_with(model: salary_structure) do |form| %>
+  <% if salary_structure.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(salary_structure.errors.count, "error") %> prohibited this salary_structure from being saved:</h2>
+
+      <ul>
+        <% salary_structure.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :employee_id, class: "form-label" %>
+    <%= form.collection_select :employee_id,
+                               Employee.order(:employee_code),
+                               :id,
+                               :label,
+                               { prompt: "Select employee" },
+                               class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :basic, class: "form-label" %>
+    <%= form.number_field :basic, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :allowances, class: "form-label" %>
+    <%= form.number_field :allowances, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :deductions, class: "form-label" %>
+    <%= form.number_field :deductions, class: "form-control", step: "0.01" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :effective_from, class: "form-label" %>
+    <%= form.date_field :effective_from, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

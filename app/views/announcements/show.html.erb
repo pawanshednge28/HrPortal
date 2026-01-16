@@ -1,0 +1,26 @@
+<% content_for :title, "Announcement" %>
+
+<div class="page-header">
+  <div>
+    <div class="breadcrumbs">
+      <div>Comms</div>
+      <div>/</div>
+      <span>Announcement</span>
+    </div>
+    <h1><%= @announcement.title %></h1>
+    <p class="page-subtitle">Announcement details and publishing schedule.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <%= link_to "Edit", edit_announcement_path(@announcement), class: "btn btn-outline-primary" %>
+    <%= link_to "Back", announcements_path, class: "btn btn-outline-secondary" %>
+    <%= button_to "Delete", @announcement, method: :delete, class: "btn btn-outline-danger", form: { class: "m-0" } %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="detail-list">
+      <%= render @announcement %>
+    </div>
+  </div>
+</div>
